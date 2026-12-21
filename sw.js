@@ -3,7 +3,7 @@
 // Cache-first strategy: game works 100% offline after first load
 // ============================================================
 
-const CACHE_NAME = 'keshav-learn-v9';
+const CACHE_NAME = 'keshav-learn-v10';
 
 // All assets we need to cache on install
 const PRECACHE_URLS = [
@@ -18,6 +18,7 @@ const PRECACHE_URLS = [
   './icon-384.png',
   './icon-512.png',
   './icon-maskable-512.png',
+  './favicon-32.png',
   // Google Fonts – cache for offline use
   'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap',
 ];

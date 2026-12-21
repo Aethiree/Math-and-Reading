@@ -233,6 +233,7 @@
   .word-display { font-family:'Fredoka','Nunito','Arial Rounded MT Bold',system-ui,sans-serif; font-size: clamp(2.8rem, 10vw, 4.4rem); font-weight: 600; letter-spacing: 5px; margin: 16px 0; cursor: pointer; }
   .word-display .letter { display: inline-block; transition: color .3s, transform .3s; padding: 0 2px; }
   .word-display .letter.highlight { color: var(--coral); transform: translateY(-10px) scale(1.18); }
+  .word-display .letter.highlight.silent { color: #B9BDD3; transform: none; }
   .sentence-display { font-family:'Fredoka','Nunito','Arial Rounded MT Bold',system-ui,sans-serif; font-size: clamp(1.4rem, 4.5vw, 2rem); font-weight: 500; line-height: 1.55; margin: 16px 0; }
   .sentence-display .word { display: inline-block; padding: 4px 10px; margin: 3px; border-radius: 12px; background: #FFF1D6; cursor: pointer; transition: background .2s, transform .2s; }
   .sentence-display .word:hover { background: #FFE3AC; transform: translateY(-2px); }
@@ -1184,6 +1185,80 @@
   .sl-t.home { box-shadow:inset 0 -6px 0 rgba(0,0,0,.15), inset 0 0 0 3px rgba(255,255,255,.8); }
   .sl-e { aspect-ratio:1; border-radius:16px; background:rgba(46,42,90,.06); }
 
+
+  /* ---------- NUMBER LINE HOP ---------- */
+  .nl-wrap { position:relative; width:100%; height:150px; margin:8px 0 4px; }
+  .nl-wrap svg.nl-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .nl-tick { position:absolute; top:112px; transform:translateX(-50%); min-width:30px; height:40px; padding:0 2px; border:none; background:transparent; font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:600; font-size:1.05rem; color:var(--ink); cursor:pointer; border-radius:10px; }
+  .nl-wrap.dense .nl-tick { min-width:24px; font-size:.9rem; }
+  .nl-wrap.show-pos .nl-frog::after { content:attr(data-v); position:absolute; left:50%; top:-22px; transform:translateX(-50%); font:600 1rem Fredoka,sans-serif; color:#fff; background:var(--violet); border-radius:999px; padding:0 8px; }
+  .nl-tick.minor { font-size:.72rem; color:var(--ink-soft); }
+  .nl-tick.tap { background:#fff; box-shadow:0 0 0 2px var(--line-2), var(--shadow-sm); }
+  .nl-tick.tap:active { transform:translateX(-50%) scale(.92); }
+  .nl-tick.on { background:var(--green); color:#fff; box-shadow:none; }
+  .nl-tick.bad { background:var(--bad); color:#fff; animation:shake .45s ease; }
+  .nl-tick.start { color:var(--violet); text-decoration:underline; text-underline-offset:4px; }
+  .nl-frog { position:absolute; top:50px; font-size:2.4rem; transform:translateX(-50%); transition:left .32s cubic-bezier(.3,1.4,.5,1); pointer-events:none; }
+  .nl-frog.jump { animation:frogHop .32s ease; }
+  @keyframes frogHop { 0%,100% { margin-top:0; } 45% { margin-top:-30px; } }
+  .hop-trail { min-height:28px; font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:600; font-size:1.05rem; color:var(--violet); display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+  .hop-trail span { background:#F1EEFF; border-radius:999px; padding:2px 10px; }
+  .hop-trail span.ten { background:#E1F8EE; color:#1E9A61; }
+  .hop-trail span.back { background:#FFEDEA; color:#D9534A; }
+  #hopControls .btn { min-width:120px; }
+
+  /* ---------- FIRST SOUNDS ---------- */
+  .fs-ex, .fs-prompt { display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0; cursor:pointer; }
+  .fs-ex .pe, .fs-prompt .pe { font-size:4.2rem; line-height:1; }
+  .fs-word { font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:600; font-size:2.6rem; letter-spacing:2px; color:var(--ink); }
+  .fs-word b { color:var(--coral); }
+  .fs-word .gap { display:inline-block; min-width:.7em; border-bottom:4px solid var(--coral); color:transparent; }
+  .fs-letter { font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:700; font-size:4.4rem; color:var(--coral); line-height:1; background:#FFF3F0; border-radius:var(--r-lg); padding:8px 28px; }
+  .fs-opts { display:grid; gap:12px; margin-top:14px; }
+  .fs-opt { border:1px solid var(--line-2); background:#fff; border-radius:var(--r-lg); padding:12px 6px; cursor:pointer; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; align-items:center; gap:2px; font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:600; color:var(--ink); transition:transform .1s; }
+  .fs-opt:active { transform:scale(.95); }
+  .fs-opt .oe { font-size:3rem; line-height:1.1; }
+  .fs-opt .ow { font-size:1rem; color:var(--ink-soft); }
+  .fs-opt.lt { font-size:2.6rem; min-height:84px; justify-content:center; }
+  .fs-opt.correct { background:linear-gradient(135deg,var(--good),#45d488); color:#fff; border-color:var(--good-edge); animation:winB .55s ease; }
+  .fs-opt.correct .ow { color:#fff; }
+  .fs-opt.wrong { background:linear-gradient(135deg,var(--bad),#ff7d8c); color:#fff; border-color:var(--bad-edge); animation:shake .45s ease; }
+
+  /* ---------- FACT GARDEN ---------- */
+  .fg-sets { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; width:100%; margin-top:10px; }
+  .fg-set { border:1px solid var(--line-2); background:#fff; border-radius:var(--r-lg); padding:14px 10px 12px; box-shadow:var(--shadow-sm); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; font-family:'Fredoka','Nunito',system-ui,sans-serif; color:var(--ink); }
+  .fg-set .ic { font-size:2rem; }
+  .fg-set b { font-size:1.15rem; font-weight:600; }
+  .fg-set small { color:var(--ink-soft); font-weight:700; font-size:.8rem; }
+  .fg-set .bar { width:90%; height:8px; border-radius:99px; background:#EEE9F8; overflow:hidden; margin-top:4px; }
+  .fg-set .bar i { display:block; height:100%; background:linear-gradient(90deg,#8DD23F,#2EC27E); }
+  .fg-set .row { display:flex; gap:6px; margin-top:6px; }
+  .fg-set .row button { border:none; border-radius:999px; padding:6px 12px; font-family:inherit; font-weight:600; cursor:pointer; }
+  .fg-set .row .go { background:var(--green); color:#fff; }
+  .fg-set .row .see { background:#F1EEFF; color:var(--violet); }
+  .fg-legend { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px; font-weight:700; font-size:.85rem; color:var(--ink-soft); }
+  .fg-grid { display:grid; gap:3px; width:100%; overflow-x:auto; }
+  .fg-grid .c { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:clamp(.7rem,3.6vw,1.25rem); border-radius:6px; background:#F7F5EE; }
+  .fg-grid .h { font-family:'Fredoka','Nunito',system-ui,sans-serif; font-weight:600; color:var(--violet); background:transparent; font-size:clamp(.7rem,3.2vw,1rem); }
+  .fg-grid .x { background:transparent; }
+  .fg-grid .u, .fg-u { background:#EFEDF6; }
+  .fg-u { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; }
+  .fg-plant { font-size:1.4rem; margin-left:6px; vertical-align:middle; }
+  .fg-help { min-height:10px; margin:4px 0 8px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .fg-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:320px; margin:0 auto; }
+  .fg-pad .answer-btn { min-height:58px; padding:8px; font-size:1.6rem; }
+  .fg-pad .answer-btn.ok { background:linear-gradient(135deg,var(--good),#45d488); color:#fff; border-color:var(--good-edge); }
+  .fg-pad .answer-btn.del { background:#F1EEFF; color:var(--violet); }
+  .fg-typed { display:inline-block; min-width:1.6em; border-bottom:4px solid var(--violet); color:var(--violet); }
+  .tf-row { display:flex; gap:3px; }
+  .tf { display:grid; grid-template-columns:repeat(5,22px); gap:3px; padding:4px; background:#fff; border:2px solid var(--ink); border-radius:6px; }
+  .tf i { width:22px; height:22px; border-radius:50%; border:1px dashed var(--line-2); }
+  .tf i.a { background:var(--blue); border:none; }
+  .tf i.b { background:var(--coral); border:none; }
+  .tf i.gone { background:#fff; border:2px solid var(--coral); position:relative; }
+  .tf i.gone::after { content:'✕'; color:var(--coral); font-size:14px; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .fg-arr { display:inline-grid; gap:3px; }
+  .fg-arr i { width:12px; height:12px; border-radius:50%; background:var(--amber); }
 </style>
 </head>
 <body>
@@ -2274,6 +2349,82 @@
     </div>
   </div>
 
+  <!-- ============ NUMBER LINE HOP ============ -->
+  <div class="screen" id="screen-hop-example">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('welcome')">←</button><h2 style="flex:1;">Number Line Hop</h2><div style="width:46px;"></div></div>
+    <div class="example-card">
+      <h3>Add by hopping forward, take away by hopping back! 🐸</h3>
+      <div class="nl-wrap" id="hopExample"></div>
+      <div class="example-step"><div class="step-num">1</div><div>Froggy starts on the <b>first number</b>. For <b>4 + 3</b> she sits on <b>4</b>.</div></div>
+      <div class="example-step"><div class="step-num">2</div><div><b>+</b> means hop <b style="color:var(--green)">forward</b>. <b>−</b> means hop <b style="color:var(--coral)">back</b>. Tap each number as she hops: 5, 6, 7!</div></div>
+      <div class="example-step"><div class="step-num">3</div><div>Where she lands is the answer: <b>4 + 3 = 7</b> 🎉</div></div>
+      <div class="example-step"><div class="step-num">4</div><div>Later you'll make <b>big jumps of 10</b> — that's how grown-ups add big numbers fast!</div></div>
+    </div>
+    <div class="center-actions"><button class="btn btn-green" onclick="startHop()">Let's hop! 🐸</button></div>
+  </div>
+  <div class="screen" id="screen-hop-game">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('hop-example')">←</button><div class="progress-area"><div class="progress-bar"><div class="progress-fill" id="hopProgress"></div></div></div><div class="star-count">⭐ <span id="hopStars">0</span></div></div>
+    <div class="game-card">
+      <div class="qcount">Hop <span id="hopQNum">1</span> of <span id="hopQTotal">8</span></div>
+      <div class="problem-display" id="hopProblem"></div>
+      <div class="ml-hint" id="hopHint"></div>
+      <div class="nl-wrap" id="hopLine"></div>
+      <div class="hop-trail" id="hopTrail"></div>
+      <div class="center-actions" id="hopControls"></div>
+      <div class="feedback-msg" id="hopFeedback"></div>
+    </div>
+  </div>
+
+  <!-- ============ FIRST SOUNDS ============ -->
+  <div class="screen" id="screen-sounds-example">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('welcome')">←</button><h2 style="flex:1;">First Sounds</h2><div style="width:46px;"></div></div>
+    <div class="example-card">
+      <h3>Every word is made of sounds 👂</h3>
+      <div class="fs-ex"><span class="pe">☀️</span><span class="fs-word"><b>s</b>un</span></div>
+      <div class="example-step"><div class="step-num">1</div><div><b>sun</b> starts with the sound <b style="color:var(--coral)">"sss"</b> — like a snake!</div></div>
+      <div class="example-step"><div class="step-num">2</div><div>Say the word slowly and listen to the <b>first</b> sound. Tap the big letter or picture at the top to hear it again 🔊</div></div>
+      <div class="example-step"><div class="step-num">3</div><div>As you level up you'll find the <b>last</b> sound (su<b>n</b>) and then the tricky <b>middle</b> sound (s<b>u</b>n)!</div></div>
+    </div>
+    <div class="center-actions"><button class="btn btn-pink" onclick="startSounds()">Let's listen! 👂</button></div>
+  </div>
+  <div class="screen" id="screen-sounds-game">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('sounds-example')">←</button><div class="progress-area"><div class="progress-bar"><div class="progress-fill" id="fsProgress"></div></div></div><div class="star-count">⭐ <span id="fsStars">0</span></div></div>
+    <div class="game-card">
+      <div class="qcount">Sound <span id="fsQNum">1</span> of <span id="fsQTotal">10</span></div>
+      <h3 style="margin-top:6px;" id="fsTitle"></h3>
+      <div class="fs-prompt" id="fsPrompt" onclick="fsHear()"></div>
+      <div class="fs-opts" id="fsOpts"></div>
+      <div class="feedback-msg" id="fsFeedback"></div>
+    </div>
+  </div>
+
+  <!-- ============ FACT GARDEN ============ -->
+  <div class="screen" id="screen-facts-pick">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('welcome')">←</button><h2 style="flex:1;">Fact Garden</h2><div style="width:46px;"></div></div>
+    <div class="subtitle">Answer facts quickly and they grow into flowers! 🌻<br><small>Tricky facts come back more often until you know them by heart.</small></div>
+    <div class="fg-sets" id="fgSets"></div>
+    <div class="fg-legend"><span><i class="fg-u"></i> not yet</span><span>🌱 seed</span><span>🌿 growing</span><span>🌷 nearly</span><span>🌻 know it!</span></div>
+  </div>
+  <div class="screen" id="screen-facts-garden">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('facts-pick')">←</button><h2 style="flex:1;" id="fgGardenTitle">My garden</h2><div style="width:46px;"></div></div>
+    <div class="game-card">
+      <div class="fg-grid" id="fgGrid"></div>
+      <div class="hint" id="fgGardenInfo"></div>
+    </div>
+    <div class="center-actions"><button class="btn btn-green" onclick="startFacts(fg.set)">Grow more! 🌱</button></div>
+  </div>
+  <div class="screen" id="screen-facts-game">
+    <div class="topbar"><button class="back-btn" onclick="showScreen('facts-pick')">←</button><div class="progress-area"><div class="progress-bar"><div class="progress-fill" id="fgProgress"></div></div></div><div class="star-count">⭐ <span id="fgStars">0</span></div></div>
+    <div class="game-card">
+      <div class="qcount">Fact <span id="fgQNum">1</span> of <span id="fgQTotal">10</span> <span id="fgPlant" class="fg-plant"></span></div>
+      <div class="problem-display" id="fgProblem"></div>
+      <div class="fg-help" id="fgHelp"></div>
+      <div class="fg-pad" id="fgPad"></div>
+      <div class="feedback-msg" id="fgFeedback"></div>
+    </div>
+  </div>
+
+
 </div>
 
 
@@ -2379,7 +2530,7 @@ progress.sudoku = progress.sudoku || 0; progress.shadow = progress.shadow || 0;
 progress.wordmatch = progress.wordmatch || 0; progress.order = progress.order || 0;
 progress.coderDone = !!progress.coderDone;
 progress.played = progress.played || {};
-['jigsaw','spot','maketen','clock','rhyme','wordbuild','coins','fractions','maze','sightword','story','movable','sandpaper','bank','teens','hundred','phrase','feelings','mathstory','shapes','balance','pixel','hanoi','slide'].forEach(k => { progress[k] = progress[k] || 0; });
+['jigsaw','spot','maketen','clock','rhyme','wordbuild','coins','fractions','maze','sightword','story','movable','sandpaper','bank','teens','hundred','phrase','feelings','mathstory','shapes','balance','pixel','hanoi','slide','hop','sounds'].forEach(k => { progress[k] = progress[k] || 0; });
 progress.totalStars = progress.totalStars || 0;
 
 function addTotalStars(n) {
@@ -2394,6 +2545,9 @@ function addTotalStars(n) {
 // ===============================
 const GAMES = [
   { cat:'reading', id:'books',     ic:'📚', nm:'Storybooks',     ds:'Read-along stories',      grad:'linear-gradient(160deg,#9BE7A9,#2EC27E)', fn:goBooks },
+  { cat:'math',    id:'facts',     ic:'🌻', nm:'Fact Garden',    ds:'Know facts by heart',     grad:'linear-gradient(160deg,#B8F08A,#2EC27E)', fn:goFacts },
+  { cat:'math',    id:'hop',       ic:'🐸', nm:'Number Line Hop',ds:'Hop to add & subtract',   grad:'linear-gradient(160deg,#9BE7A9,#3D8BFF)', fn:goHop,       levelKey:'hop' },
+  { cat:'reading', id:'sounds',    ic:'👂', nm:'First Sounds',   ds:'Hear the sounds in words',grad:'linear-gradient(160deg,#FFB7C9,#FF7563)', fn:goSounds,    levelKey:'sounds' },
   { cat:'math',    id:'mathstory', ic:'📖', nm:'Math Stories',   ds:'Word problems',           grad:'linear-gradient(160deg,#7FD8FF,#3D8BFF)', fn:goMathStory, levelKey:'mathstory' },
   { cat:'math',    id:'shapes',    ic:'🔺', nm:'Shape Detective',ds:'2D & 3D shapes',          grad:'linear-gradient(160deg,#FFB0A6,#FF6B5B)', fn:goShapes,    levelKey:'shapes' },
   { cat:'math',    id:'balance',   ic:'⚖️', nm:'Balance Scale',  ds:'Make it equal',           grad:'linear-gradient(160deg,#D8CCFF,#9C88FF)', fn:goBalance,   levelKey:'balance' },
@@ -2486,18 +2640,47 @@ function speak(text, rate = 0.85) {
   window.speechSynthesis.speak(u);
 }
 function letterSound(l) {
-  const s = { a:'a',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'oh',p:'puh',q:'kw',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz' };
+  const s = { a:'aah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fff',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'lll',m:'mmm',n:'nnn',o:'aw',p:'puh',q:'kw',r:'rrr',s:'sss',t:'tuh',u:'uh',v:'vvv',w:'wuh',x:'ks',y:'yuh',z:'zzz' };
   return s[l.toLowerCase()] || l;
 }
+// ---- phonics: split a word into the sound chunks a child actually hears ----
+// "fish" → f·i·sh (not f-i-s-h), "cake" → c·a_e (long a, silent e), "happy" → h·a·pp·y(ee)
+const GRAPHEMES = [
+  ['tch','ch'], ['igh','eye'], ['air','air'], ['all','awl'],
+  ['sh','shh'], ['ch','ch'], ['th','th'], ['ck','kuh'], ['ng','ng'], ['qu','kw'], ['wh','wuh'], ['ph','fff'],
+  ['ee','ee'], ['ea','ee'], ['oo','oo'], ['ai','ay'], ['ay','ay'], ['oa','oh'], ['ou','ow'], ['oi','oy'], ['oy','oy'],
+  ['ar','ar'], ['or','or'], ['er','er'], ['ir','er'], ['ur','er'],
+  ['ll','lll'], ['ss','sss'], ['ff','fff'], ['zz','zzz'], ['pp','puh'], ['tt','tuh'], ['bb','buh'], ['dd','duh'], ['gg','guh'], ['nn','nnn'], ['mm','mmm'],
+];
+const LONG_VOWEL = { a:'ay', e:'ee', i:'eye', o:'oh', u:'you' };
+function phonemeChunks(word) {
+  const w = word.toLowerCase(), out = [];
+  const vowel = c => 'aeiou'.includes(c);
+  // magic e: vowel + one consonant + final e (cake, kite, smile) → long vowel, silent e
+  const magic = w.length >= 3 && /[aeiou][^aeiou]e$/.test(w) && !/[aeiou]{2}[^aeiou]e$/.test(w) ? w.length - 3 : -1;
+  for (let i = 0; i < w.length;) {
+    if (i === w.length - 1 && w[i] === 'e' && w.length > 2 && !vowel(w[i - 1]) && (w[i - 1] !== 'l' || magic >= 0)) { out.push({ idx: [i], snd: '', silent: true }); i++; continue; }
+    if (i === w.length - 2 && w.slice(i) === 'le' && w.length > 3 && magic < 0 && !vowel(w[i - 1])) { out.push({ idx: [i, i + 1], snd: 'ul' }); i += 2; continue; }
+    if (i === w.length - 1 && w[i] === 'y' && w.length > 3 && !vowel(w[i - 1])) { out.push({ idx: [i], snd: 'ee' }); i++; continue; }
+    if (i === magic) { out.push({ idx: [i], snd: LONG_VOWEL[w[i]] }); i++; continue; }
+    const g = GRAPHEMES.find(([k]) => w.startsWith(k, i));
+    if (g) { out.push({ idx: Array.from({ length: g[0].length }, (_, k) => i + k), snd: g[1] }); i += g[0].length; continue; }
+    if (w[i] === 'c' && 'eiy'.includes(w[i + 1] || '')) { out.push({ idx: [i], snd: 'sss' }); i++; continue; }
+    out.push({ idx: [i], snd: letterSound(w[i]) }); i++;
+  }
+  return out;
+}
+// onEach(indices) is called with the letter positions of each sound chunk, then onEach(null) for the whole word
 function speakLetters(word, onEach, onDone) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const letters = word.split(''); let i = 0;
+  const chunks = word.length === 1 ? [{ idx: [0], snd: letterSound(word) }] : phonemeChunks(word); let i = 0;
   function next() {
-    if (i >= letters.length) { setTimeout(() => { if (onEach) onEach(-1); speak(word, .85); if (onDone) setTimeout(onDone, 800); }, 350); return; }
-    if (onEach) onEach(i);
-    if (state.muted) { i++; setTimeout(next, 600); return; }
-    const u = new SpeechSynthesisUtterance(letterSound(letters[i]));
+    if (i >= chunks.length) { setTimeout(() => { if (onEach) onEach(null); speak(word, .85); if (onDone) setTimeout(onDone, 800); }, 350); return; }
+    const ch = chunks[i];
+    if (onEach) onEach(ch.idx, ch.silent);
+    if (state.muted || ch.silent) { i++; setTimeout(next, ch.silent ? 450 : 600); return; }
+    const u = new SpeechSynthesisUtterance(ch.snd);
     u.rate = .75; u.pitch = 1.15;
     if (preferredVoice) u.voice = preferredVoice;
     u.onend = () => { i++; setTimeout(next, 200); };
@@ -2562,8 +2745,10 @@ function genProblem(op, d) {
   const firstLo = d === 1 ? 1 : d === 2 ? 10 : 100;
   const firstHi = d === 1 ? 9 : d === 2 ? 99 : 999;
   let a, b, ans;
-  if (op === '+') { a = rand(firstLo, firstHi); b = rand(1, 9); ans = a + b; }
-  else if (op === '-') { a = rand(firstLo, firstHi); b = rand(1, 9); if (b > a) [a, b] = [b, a]; ans = a - b; }
+  // medium mixes in 2-digit + 2-digit (with regrouping), hard mixes in 3-digit ± 2-digit
+  const secondHi = d === 1 ? 9 : Math.random() < .5 ? 9 : d === 2 ? 49 : 99;
+  if (op === '+') { a = rand(firstLo, firstHi); b = rand(1, secondHi); ans = a + b; }
+  else if (op === '-') { a = rand(firstLo, firstHi); b = rand(1, secondHi); if (b > a) [a, b] = [b, a]; ans = a - b; }
   else if (op === '*') {
     if (state.fixedFactor) { a = state.fixedFactor; b = rand(1, 10); }
     else { a = rand(firstLo, firstHi); b = d === 1 ? rand(1, 9) : rand(2, 9); }
@@ -2662,8 +2847,13 @@ function buildMathExample() {
   document.getElementById('exampleSteps').innerHTML = steps.map((s,i) => `<div class="example-step"><div class="step-num">${i+1}</div><div>${s}</div></div>`).join('');
 }
 
+let mathRetry = [];   // problems missed this round — each comes back once, a few questions later
+function queueMathRetry(p) {
+  const at = Math.min(state.problemIndex + 3, state.totalProblems - 1);
+  if (at > state.problemIndex) mathRetry.push({ p: { a: p.a, b: p.b, op: p.op, ans: p.ans }, at });
+}
 function startMathGame() {
-  state.subject = 'math';
+  state.subject = 'math'; mathRetry = [];
   state.problemIndex = 0; state.correctCount = 0; state.stars = 0; state.streak = 0; state.totalProblems = 10;
   document.getElementById('mathStars').textContent = '0';
   document.getElementById('mathQTotal').textContent = state.totalProblems;
@@ -2672,32 +2862,55 @@ function startMathGame() {
 }
 function nextMathProblem() {
   if (state.problemIndex >= state.totalProblems) { celebrate(); return; }
-  const p = genProblem(state.operation, state.difficulty); state.currentProblem = p;
+  const due = mathRetry.findIndex(r => r.at <= state.problemIndex);
+  const p = due >= 0 ? mathRetry.splice(due, 1)[0].p : genProblem(state.operation, state.difficulty);
+  p.tries = 0; p.again = due >= 0; state.currentProblem = p;
   const sym = { '+':'+', '-':'−', '*':'×', '/':'÷' }[p.op];
   document.getElementById('mathQNum').textContent = state.problemIndex + 1;
   document.getElementById('mathProblem').innerHTML = `${p.a} <span class="op">${sym}</span> ${p.b} <span class="equals">=</span> <span class="blank">?</span>`;
   document.getElementById('mathVisual').innerHTML = visualForProblem(p);
-  const fb = document.getElementById('mathFeedback'); fb.textContent = ''; fb.classList.remove('wrong');
+  const fb = document.getElementById('mathFeedback'); fb.textContent = p.again ? `🔁 Let's try this one again!` : ''; fb.classList.remove('wrong');
   const grid = document.getElementById('mathAnswers'); grid.innerHTML = '';
   genOptions(p.ans).forEach(o => {
     const btn = document.createElement('button'); btn.className = 'answer-btn'; btn.textContent = o;
     btn.onclick = () => answerMath(btn, o); grid.appendChild(btn);
   });
 }
+function mathHint(p) {
+  const big = Math.max(p.a, p.b), small = Math.min(p.a, p.b);
+  if (p.op === '+') return p.a % 10 + p.b % 10 >= 10 && p.a >= 10 ? `Add the ones first: ${p.a % 10} + ${p.b % 10} = ${p.a % 10 + p.b % 10}. That makes a new ten!` : `Start at ${big} and count on ${small} more.`;
+  if (p.op === '-') return p.a % 10 < p.b % 10 && p.a >= 10 ? `${p.a % 10} ones isn't enough to take ${p.b % 10} — break open a ten!` : `Start at ${p.a} and count back ${p.b}.`;
+  if (p.op === '*') return `${p.a} groups of ${p.b}. Skip count by ${p.b}s!`;
+  return `Share ${p.a} into ${p.b} equal groups. What number times ${p.b} makes ${p.a}?`;
+}
 function answerMath(btn, choice) {
   const p = state.currentProblem;
-  const all = document.querySelectorAll('#mathAnswers .answer-btn'); all.forEach(b => b.disabled = true);
+  const all = document.querySelectorAll('#mathAnswers .answer-btn');
+  if (choice !== p.ans && p.tries === 0) {
+    // first miss: don't just give the answer away — give a strategy hint and a second go
+    p.tries = 1; btn.classList.add('wrong'); btn.disabled = true; sfxWrong(); state.streak = 0;
+    const fb = document.getElementById('mathFeedback'); fb.textContent = `Not quite! 💡 ${mathHint(p)}`; fb.classList.add('wrong');
+    speak(`Not quite. ${mathHint(p).replace(/[—]/g, ',')}`, .9);
+    return;
+  }
+  all.forEach(b => b.disabled = true);
   if (choice === p.ans) {
-    btn.classList.add('correct'); state.correctCount++; state.streak++; state.stars++; sfxCorrect();
+    const first = p.tries === 0;
+    btn.classList.add('correct'); state.correctCount++; sfxCorrect();
+    if (first) { state.streak++; state.stars++; }
     document.getElementById('mathStars').textContent = state.stars;
-    document.getElementById('mathFeedback').textContent = ['Great job! 🎉','Awesome! ⭐','You got it! 🌟','Super! 🚀','Yay! 🎈','Perfect! ✨'][rand(0,5)];
+    document.getElementById('mathFeedback').textContent = first ? ['Great job! 🎉','Awesome! ⭐','You got it! 🌟','Super! 🚀','Yay! 🎈','Perfect! ✨'][rand(0,5)] : 'You worked it out! 💪';
+    document.getElementById('mathFeedback').classList.remove('wrong');
+    if (!first && !p.again) queueMathRetry(p);
     if (state.streak >= 2) showStreak(state.streak);
     confetti(14);
     setTimeout(() => { state.problemIndex++; updateProgress('mathProgress',(state.problemIndex/state.totalProblems)*100); nextMathProblem(); }, 1300);
   } else {
     btn.classList.add('wrong'); state.streak = 0; sfxWrong();
-    const fb = document.getElementById('mathFeedback'); fb.textContent = `Oops! The answer is ${p.ans}.`; fb.classList.add('wrong');
+    const sym = { '+':'+', '-':'−', '*':'×', '/':'÷' }[p.op];
+    const fb = document.getElementById('mathFeedback'); fb.textContent = `${p.a} ${sym} ${p.b} = ${p.ans}. We'll try it again soon!`; fb.classList.add('wrong');
     all.forEach(b => { if (parseInt(b.textContent) === p.ans) b.classList.add('correct'); });
+    if (!p.again) queueMathRetry(p);
     setTimeout(() => { state.problemIndex++; updateProgress('mathProgress',(state.problemIndex/state.totalProblems)*100); nextMathProblem(); }, 2100);
   }
 }
@@ -2769,8 +2982,8 @@ function practiceTable() { sfxClick(); state.operation = '*'; state.difficulty =
 // ===============================
 const WORDS = {
   3: ['cat','dog','sun','hat','bat','run','bus','cup','fox','bed','jam','hen','fan','jug','pig','pen','box','car','red','top'],
-  4: ['fish','ball','jump','play','book','frog','tree','milk','kite','lion','moon','rain','bird','duck','ship','goat','farm','star','cake','door'],
-  5: ['apple','smile','happy','train','plant','horse','sheep','bread','green','cloud','grape','table','chair','snake','clock','dance','beach','party','queen','tiger']
+  4: ['fish','ball','jump','play','book','frog','tree','milk','kite','lamp','moon','rain','bird','duck','ship','goat','farm','star','cake','drum'],
+  5: ['apple','smile','happy','train','plant','horse','sheep','brush','green','cloud','grape','stamp','chair','snake','clock','lunch','beach','party','queen','truck']
 };
 const SENTENCES = ['The cat sat on the mat.','I see a big dog.','We play in the sun.','The fish swims fast.','I like red apples.','My mom is the best.','The bird can fly high.','I jump on the bed.','The bus is yellow.','A frog is on the log.','I love my mom and dad.','The moon is in the sky.'];
 let readingPool = [], currentReadingItem = '';
@@ -2821,9 +3034,9 @@ function hearItAll() { sfxClick(); speak(currentReadingItem, state.readingMode =
 function slowItDown() { sfxClick(); speak(currentReadingItem, .55); }
 function soundItOut() {
   sfxClick();
-  speakLetters(currentReadingItem, idx => {
+  speakLetters(currentReadingItem, (idx, silent) => {
     document.querySelectorAll('#wordEl .letter').forEach(l => l.classList.remove('highlight'));
-    if (idx >= 0) { const el = document.getElementById('letter-' + idx); if (el) el.classList.add('highlight'); }
+    if (idx) idx.forEach(k => { const el = document.getElementById('letter-' + k); if (el) { el.classList.add('highlight'); if (silent) el.classList.add('silent'); } });
     else document.querySelectorAll('#wordEl .letter').forEach(l => l.classList.add('highlight'));
   }, () => document.querySelectorAll('#wordEl .letter').forEach(l => l.classList.remove('highlight')));
 }
@@ -3237,7 +3450,11 @@ function flipCard(el, card) {
 // ===============================
 // CELEBRATION + LEVEL UP
 // ===============================
+// True once the child has backed out of a round (home, a "how to play" or picker screen).
+// Pending answer timers check this so they don't pop a celebration or start talking elsewhere.
+function leftGame() { const s = state.screen; return s === 'welcome' || /-(example|pick|op|diff|mode|hub|garden)$/.test(s); }
 function celebrate() {
+  if (leftGame()) return;
   sfxLevelComplete();
   const stars = state.stars, total = state.totalProblems;
   const pass = stars >= Math.ceil(total * 0.6);
@@ -3312,6 +3529,9 @@ function celebrate() {
   else if (state.subject === 'pixel') { title = pass ? 'Pixel Pro! 🟪🏆' : 'Pictures found! 🟪'; msg = `You revealed ${total} hidden pictures!`; }
   else if (state.subject === 'hanoi') { title = 'Tower Master! 🗼🏆'; msg = `You moved ${total} towers!`; }
   else if (state.subject === 'slide') { title = 'Slide Star! 🔢🏆'; msg = `You solved ${total} sliding puzzles!`; }
+  else if (state.subject === 'hop') { title = pass ? 'Hop Hero! 🐸🏆' : 'Good hopping! 🐸'; msg = `You landed ${stars} of ${total} hops perfectly!`; }
+  else if (state.subject === 'sounds') { title = pass ? `Super Listener, ${pName()}! 👂🏆` : 'Good listening! 👂'; msg = `You heard ${stars} of ${total} sounds right first time!`; }
+  else if (state.subject === 'facts') { const fs2 = fgStats(fg.set); title = fg.bloomed ? `${fg.bloomed} new flower${fg.bloomed > 1 ? 's' : ''}! 🌻` : 'Your garden is growing! 🌱'; msg = `You know ${fs2.known} of ${fs2.total} ${FG_SETS[fg.set].nm.toLowerCase()} facts by heart. Tricky ones will come back to practise!`; }
   else if (state.subject === 'aiquiz') { title = pass ? 'AI Expert! 🧠🏆' : 'Keep learning! 🧠'; msg = `You got ${stars} of ${total} right!`; }
   else if (stars === total) { title = `PERFECT, ${pName()}! 🏆`; msg = `You got all ${total} right! Superstar! 🌟`; }
   else if (pass) { title = 'Great job! 🎉'; msg = `You earned ${stars} stars out of ${total}!`; }
@@ -3368,6 +3588,9 @@ function playAgain() {
   else if (state.subject === 'pixel') startPixel();
   else if (state.subject === 'hanoi') startHanoi();
   else if (state.subject === 'slide') startSlide();
+  else if (state.subject === 'hop') startHop();
+  else if (state.subject === 'sounds') startSounds();
+  else if (state.subject === 'facts') startFacts(fg.set);
   else showScreen('welcome');
 }
 function goHome() {
@@ -3798,9 +4021,9 @@ function answerAQ(btn, i, q) {
 // ===============================
 // v5: LEVEL CAPS (single source of truth) + haptics
 // ===============================
-const LEVEL_CAPS = { patterns:6, odd:5, croc:4, memory:2, multlab:3, share:3, sudoku:3, shadow:5, wordmatch:2, order:4, jigsaw:5, spot:5, maketen:5, clock:3, rhyme:2, wordbuild:2, coins:3, fractions:2, maze:4, sightword:2, story:2, movable:2, sandpaper:2, bank:2, teens:2, hundred:4, phrase:2, feelings:2, mathstory:4, shapes:4, balance:6, pixel:4, hanoi:4, slide:5 };
+const LEVEL_CAPS = { patterns:6, odd:5, croc:4, memory:2, multlab:3, share:3, sudoku:3, shadow:5, wordmatch:2, order:4, jigsaw:5, spot:5, maketen:5, clock:3, rhyme:2, wordbuild:2, coins:3, fractions:2, maze:4, sightword:2, story:2, movable:2, sandpaper:2, bank:2, teens:2, hundred:4, phrase:2, feelings:2, mathstory:4, shapes:4, balance:6, pixel:4, hanoi:4, slide:5, hop:3, sounds:3 };
 // Games that show a ⭐ NEW badge until they're played once. Add future games here.
-const NEW_GAMES = ['clock', 'maketen', 'wordbuild', 'rhyme', 'jigsaw', 'spot', 'aifix', 'coins', 'fractions', 'maze', 'sightword', 'story', 'nextword', 'movable', 'sandpaper', 'bank', 'teens', 'hundred', 'phrase', 'books', 'feelings', 'mathstory', 'shapes', 'balance', 'pixel', 'hanoi', 'slide'];
+const NEW_GAMES = ['clock', 'maketen', 'wordbuild', 'rhyme', 'jigsaw', 'spot', 'aifix', 'coins', 'fractions', 'maze', 'sightword', 'story', 'nextword', 'movable', 'sandpaper', 'bank', 'teens', 'hundred', 'phrase', 'books', 'feelings', 'mathstory', 'shapes', 'balance', 'pixel', 'hanoi', 'slide', 'hop', 'sounds', 'facts'];
 function isNewGame(id) { return NEW_GAMES.includes(id) && !progress.played[id]; }
 function markPlayed(id) { if (NEW_GAMES.includes(id) && !progress.played[id]) { progress.played[id] = true; saveProgress(); } }
 function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
@@ -4074,6 +4297,7 @@ function odTap(btn, v) {
 // =====================================================================
 function v6lvl(key, bump) { return Math.min(LEVEL_CAPS[key], progress[key] + (bump || 0)); }
 function v6next(key, nextFn) {
+  if (leftGame()) return;
   state.problemIndex++;
   updateProgress(key, (state.problemIndex / state.totalProblems) * 100);
   nextFn();
@@ -5786,6 +6010,428 @@ function answerPhrase(btn, o) {
 }
 
 
+
+// =====================================================================
+// v10 GAMES — Number Line Hop · First Sounds · Fact Garden
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// NUMBER LINE HOP — addition is moving forward, subtraction is moving back.
+//   L0: + within 10, tap each number as the frog hops (counting on)
+//   L1: + and − within 20, counting on / counting back
+//   L2: tap where the frog will land (mental hop) — bridging through 10
+//   L3: 2-digit ± 2-digit with +10 / +1 jumps (split into tens and ones)
+// ---------------------------------------------------------------------
+const hop = { q: null, pos: 0, left: 0, miss: 0, done: false, lo: 0, hi: 10, arcs: [], used: [], busy: false };
+function nlX(v) { return 5 + (v - hop.lo) / (hop.hi - hop.lo) * 90; }
+function nlBuild(el, tappable) {
+  const n = hop.hi - hop.lo, dense = n > 12;
+  el.classList.toggle('dense', dense); el.classList.toggle('show-pos', dense);
+  let ticks = '', btns = '';
+  for (let v = hop.lo; v <= hop.hi; v++) {
+    const big = !dense || v % 10 === 0 || v % 5 === 0;
+    ticks += `<line x1="${nlX(v)}" x2="${nlX(v)}" y1="${big ? 90 : 94}" y2="${big ? 110 : 106}" stroke="#3A3561" stroke-width="${big ? 2.5 : 1.5}" vector-effect="non-scaling-stroke"/>`;
+    if (!dense || v % 10 === 0 || v === hop.q.a) btns += `<button class="nl-tick${tappable ? ' tap' : ''}${dense && v % 10 ? ' minor' : ''}${v === hop.q.a ? ' start' : ''}" id="nlt-${v}" style="left:${nlX(v)}%" ${tappable ? `onclick="hopTap(${v})"` : 'tabindex="-1"'}>${v}</button>`;
+  }
+  el.innerHTML = `<svg class="nl-svg" viewBox="0 0 100 150" preserveAspectRatio="none">
+      <line x1="2" x2="98" y1="100" y2="100" stroke="#3A3561" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${ticks}<g id="nlArcs"></g></svg>
+    ${btns}<div class="nl-frog" id="nlFrog" data-v="${hop.pos}" style="left:${nlX(hop.pos)}%">🐸</div><div id="nlLabels"></div>`;
+}
+function nlDrawArcs() {
+  const g = document.getElementById('nlArcs'), lb = document.getElementById('nlLabels'); if (!g) return;
+  g.innerHTML = hop.arcs.map(([f, t]) => {
+    const x1 = nlX(f), x2 = nlX(t), h = Math.abs(t - f) >= 10 ? 30 : 58;
+    return `<path d="M${x1},96 Q${(x1 + x2) / 2},${h} ${x2},96" fill="none" stroke="${t > f ? '#2EC27E' : '#FF7563'}" stroke-width="3" stroke-dasharray="${Math.abs(t - f) >= 10 ? '0' : '5 4'}" vector-effect="non-scaling-stroke"/>`;
+  }).join('');
+  lb.innerHTML = hop.arcs.filter(([f, t]) => Math.abs(t - f) >= 10).map(([f, t]) =>
+    `<span style="position:absolute;top:22px;left:${(nlX(f) + nlX(t)) / 2}%;transform:translateX(-50%);font:600 .85rem Fredoka,sans-serif;color:${t > f ? '#1E9A61' : '#D9534A'}">${t > f ? '+' : '−'}10</span>`).join('');
+}
+function nlMoveFrog(v) {
+  hop.pos = v; const f = document.getElementById('nlFrog'); if (!f) return;
+  f.style.left = nlX(v) + '%'; f.dataset.v = v; f.classList.remove('jump'); void f.offsetWidth; f.classList.add('jump');
+}
+function goHop() {
+  state.subject = 'hop';
+  hop.q = { a: 4, b: 3, op: '+', ans: 7 }; hop.lo = 0; hop.hi = 10; hop.pos = 7; hop.arcs = [[4, 5], [5, 6], [6, 7]];
+  showScreen('hop-example'); nlBuild(document.getElementById('hopExample'), false); nlDrawArcs();
+  document.getElementById('nlt-7').classList.add('on');
+}
+function startHop() { v6start('hop', 'hopStars', 'hopQTotal', 'hopProgress', 8, 'hop-game'); nextHop(); }
+function genHop(L) {
+  let a, b, op;
+  if (L <= 0) { op = '+'; b = rand(1, 4); a = rand(0, 10 - b); }
+  else if (L === 1) { op = Math.random() < .5 ? '+' : '-'; b = rand(2, 5); a = op === '+' ? rand(1, 20 - b) : rand(b + 1, 20); }
+  else if (L === 2) { op = Math.random() < .5 ? '+' : '-'; b = rand(3, 9); a = op === '+' ? rand(4, 20 - b) : rand(Math.max(b + 1, 9), 20); }
+  else { op = Math.random() < .55 ? '+' : '-'; b = rand(11, 39); if (b % 10 === 0) b++; a = op === '+' ? rand(10, 99 - b) : rand(b + 5, 99); }
+  const ans = op === '+' ? a + b : a - b, mode = L <= 1 ? 'count' : L === 2 ? 'jump' : 'tens';
+  return { a, b, op, ans, mode, L };
+}
+function nextHop() {
+  if (state.problemIndex >= state.totalProblems) { celebrate(); return; }
+  const L = v6lvl('hop', Math.floor(state.problemIndex / 4)), q = genHop(L);
+  Object.assign(hop, { q, pos: q.a, left: q.b, miss: 0, done: false, arcs: [], used: [], busy: false });
+  const lo = Math.min(q.a, q.ans), hi = Math.max(q.a, q.ans);
+  if (q.mode === 'tens') { hop.lo = Math.floor(lo / 10) * 10; hop.hi = Math.max(hop.lo + 20, Math.ceil(hi / 10) * 10); }
+  else { hop.lo = Math.max(0, Math.min(lo - rand(0, 10 - (hi - lo)), 20 - 10)); hop.hi = hop.lo + 10; }
+  document.getElementById('hopQNum').textContent = state.problemIndex + 1;
+  const sym = q.op === '+' ? '+' : '−';
+  document.getElementById('hopProblem').innerHTML = `${q.a} <span class="op">${sym}</span> ${q.b} <span class="equals">=</span> <span class="blank" id="hopAns">?</span>`;
+  const fb = document.getElementById('hopFeedback'); fb.textContent = ''; fb.classList.remove('wrong');
+  document.getElementById('hopTrail').innerHTML = '';
+  nlBuild(document.getElementById('hopLine'), q.mode !== 'tens');
+  const dir = q.op === '+' ? 'forward' : 'back', ctl = document.getElementById('hopControls');
+  if (q.mode === 'count') {
+    ctl.innerHTML = '';
+    hopHint(`Froggy is on ${q.a}. Hop ${dir} ${q.b}! Tap the next number each hop.`);
+    speak(`Froggy is on ${q.a}. Hop ${dir} ${q.b}.`, .9);
+  } else if (q.mode === 'jump') {
+    ctl.innerHTML = '';
+    hopHint(`Where will Froggy land if she hops ${dir} ${q.b}? Tap it!`);
+    speak(`${q.a} ${q.op === '+' ? 'plus' : 'take away'} ${q.b}. Where will Froggy land?`, .9);
+  } else {
+    const s = q.op === '+' ? '+' : '−';
+    ctl.innerHTML = `<button class="btn btn-green" onclick="hopStep(10)">${s}10 jump</button><button class="btn btn-blue" onclick="hopStep(1)">${s}1 hop</button>`;
+    hopLeftHint();
+    speak(`${q.a} ${q.op === '+' ? 'plus' : 'take away'} ${q.b}. Use big jumps of ten, then little hops.`, .9);
+  }
+}
+function hopHint(t) { document.getElementById('hopHint').textContent = t; }
+function hopLeftHint() {
+  const q = hop.q, t = Math.floor(hop.left / 10), o = hop.left % 10;
+  hopHint(hop.left ? `Still to ${q.op === '+' ? 'add' : 'take away'}: ${hop.left}  (that's ${t} ten${t === 1 ? '' : 's'} and ${o} one${o === 1 ? '' : 's'})` : '');
+}
+function hopTap(v) {
+  const q = hop.q; if (hop.done || hop.busy) return;
+  const d = q.op === '+' ? 1 : -1, t = document.getElementById('nlt-' + v);
+  if (q.mode === 'count') {
+    if (v === hop.pos + d) {
+      sfxStep(); hop.arcs.push([hop.pos, v]); nlMoveFrog(v); nlDrawArcs(); hop.left--;
+      t.classList.add('on'); speak(String(v), 1);
+      if (!hop.left) hopWin();
+    } else {
+      hop.miss++; sfxWrong(); if (t) { t.classList.remove('bad'); void t.offsetWidth; t.classList.add('bad'); }
+      hopHint(`One hop at a time! Froggy is on ${hop.pos} — ${q.op === '+' ? 'one more' : 'one less'} is…`);
+      if (hop.miss >= 2) { const n = document.getElementById('nlt-' + (hop.pos + d)); if (n) n.classList.add('on'); }
+    }
+  } else if (q.mode === 'jump') {
+    if (v === q.ans) { t.classList.add('on'); hopAnimate(() => hopWin()); }
+    else if (!hop.miss) {
+      hop.miss++; sfxWrong(); t.classList.add('bad'); state.streak = 0;
+      const ten = q.op === '+' ? Math.ceil((q.a + 1) / 10) * 10 : Math.floor((q.a - 1) / 10) * 10;
+      const bridge = (q.op === '+' && q.ans > ten && q.a < ten) || (q.op === '-' && q.ans < ten && q.a > ten);
+      hopHint(bridge ? `Tip: hop to ${ten} first (that's ${Math.abs(ten - q.a)}), then ${q.b - Math.abs(ten - q.a)} more.` : `Not quite! Count ${q.b} hops ${q.op === '+' ? 'forward' : 'back'} from ${q.a}.`);
+    } else {
+      sfxWrong(); t.classList.add('bad'); hop.miss++;
+      hopAnimate(() => hopLose());
+    }
+  }
+}
+function hopAnimate(done) {
+  hop.busy = true; const d = hop.q.op === '+' ? 1 : -1;
+  const step = () => {
+    if (leftGame()) return;
+    if (hop.pos === hop.q.ans) { hop.busy = false; done(); return; }
+    const v = hop.pos + d; hop.arcs.push([hop.pos, v]); nlMoveFrog(v); nlDrawArcs(); sfxStep();
+    setTimeout(step, 330);
+  };
+  step();
+}
+function hopStep(size) {
+  const q = hop.q; if (hop.done) return;
+  if (size > hop.left) {
+    hop.miss++; sfxWrong();
+    hopHint(`Too far! Only ${hop.left} left — use little hops of 1.`); return;
+  }
+  const d = q.op === '+' ? size : -size, v = hop.pos + d;
+  hop.arcs.push([hop.pos, v]); nlMoveFrog(v); nlDrawArcs(); sfxStep();
+  hop.left -= size; hop.used.push(size);
+  document.getElementById('hopTrail').innerHTML = hop.used.map(u => `<span class="${u === 10 ? 'ten' : ''}${q.op === '-' ? ' back' : ''}">${q.op === '+' ? '+' : '−'}${u}</span>`).join('');
+  speak(String(v), 1); hopLeftHint();
+  if (!hop.left) hopWin();
+}
+function hopWin() {
+  const q = hop.q; hop.done = true;
+  document.getElementById('hopAns').textContent = q.ans; document.getElementById('hopAns').classList.remove('blank');
+  document.getElementById('hopControls').innerHTML = '';
+  const fb = document.getElementById('hopFeedback'); fb.classList.remove('wrong');
+  const perfect = hop.miss === 0;
+  if (perfect) { v6star('hopStars'); if (state.streak >= 2) showStreak(state.streak); } else state.streak = 0;
+  sfxCorrect(); confetti(14);
+  let msg = `${q.a} ${q.op === '+' ? '+' : '−'} ${q.b} = ${q.ans}!`;
+  if (q.mode === 'tens') {
+    const tens = hop.used.filter(u => u === 10).length, ones = hop.used.length - tens;
+    msg += tens === Math.floor(q.b / 10) ? ` ${tens} big jump${tens > 1 ? 's' : ''} and ${ones} little hop${ones === 1 ? '' : 's'} — super fast! 🚀` : ` Tip: ${Math.floor(q.b / 10)} jumps of 10 would be quicker!`;
+  } else msg += perfect ? ' 🐸🎉' : ' You got there! 💪';
+  fb.textContent = msg; hopHint('');
+  speak(`${q.a} ${q.op === '+' ? 'plus' : 'take away'} ${q.b} equals ${q.ans}!`, .9);
+  setTimeout(() => v6next('hopProgress', nextHop), 2600);
+}
+function hopLose() {
+  const q = hop.q; hop.done = true; state.streak = 0;
+  document.getElementById('hopAns').textContent = q.ans; document.getElementById('nlt-' + q.ans)?.classList.add('on');
+  const fb = document.getElementById('hopFeedback'); fb.classList.add('wrong');
+  fb.textContent = `Froggy landed on ${q.ans}. ${q.a} ${q.op === '+' ? '+' : '−'} ${q.b} = ${q.ans}`; hopHint('');
+  speak(`Look, Froggy landed on ${q.ans}.`, .9);
+  setTimeout(() => v6next('hopProgress', nextHop), 3200);
+}
+
+// ---------------------------------------------------------------------
+// FIRST SOUNDS — phonemic awareness (the step before reading)
+//   L0: hear a sound → find the picture that starts with it
+//   L1: see a picture → pick its first letter
+//   L2: pick the LAST sound of a CVC word (su_)
+//   L3: pick the MIDDLE vowel (s_n) — the hardest one to hear
+// ---------------------------------------------------------------------
+// only pictures a child would name with exactly this word (no ✈️ "jet" — they'd say "airplane")
+const FS_WORDS = [['cat','🐱'],['dog','🐶'],['sun','☀️'],['hat','🎩'],['bed','🛏️'],['pig','🐷'],['fox','🦊'],['bus','🚌'],['bug','🐛'],['map','🗺️'],['web','🕸️'],['box','📦'],['pen','🖊️'],['rat','🐀'],['bat','🦇'],['six','6️⃣'],['ten','🔟'],['leg','🦵'],['cap','🧢'],['pin','📌'],['can','🥫'],['man','👨'],['fan','🪭'],
+  ['moon','🌙'],['fish','🐟'],['ball','⚽'],['kite','🪁'],['lion','🦁'],['ring','💍'],['tree','🌳'],['apple','🍎'],['zebra','🦓'],['yo-yo','🪀'],['nest','🪺'],['goat','🐐'],['duck','🦆'],['rain','🌧️'],['leaf','🍃'],['banana','🍌'],['tiger','🐯'],['monkey','🐵'],['rabbit','🐰'],['horse','🐴'],['umbrella','☂️'],['octopus','🐙'],['egg','🥚'],['ant','🐜'],['violin','🎻'],['window','🪟'],['yarn','🧶'],['key','🔑'],['drum','🥁'],['frog','🐸'],['gift','🎁'],['lemon','🍋'],['mouse','🐭'],['pizza','🍕'],['sock','🧦'],['wolf','🐺'],['vase','🏺'],['hand','✋'],['nose','👃'],['jeans','👖']];
+const FS_CVC = FS_WORDS.filter(([w]) => /^[bcdfghjklmnprstvwxyz][aeiou][bcdfghjklmnprstvwxz]$/.test(w));
+const FS_SAME = { c: 'k', k: 'c' };   // same sound, different letter — never offer both
+const fs = { q: null, wrong: 0 };
+function fsSame(a, b) { return a === b || FS_SAME[a] === b; }
+function fsLetterOpts(ans, n, pool) {
+  const out = [ans];
+  shuffle([...pool]).forEach(l => { if (out.length < n && !out.some(o => fsSame(o, l))) out.push(l); });
+  return shuffle(out);
+}
+function goSounds() { state.subject = 'sounds'; showScreen('sounds-example'); }
+function startSounds() { v6start('sounds', 'fsStars', 'fsQTotal', 'fsProgress', 10, 'sounds-game'); fs.last = []; nextSounds(); }
+function genSounds(L) {
+  const fresh = list => { const c = list.filter(([w]) => !fs.last.includes(w)); return c.length ? c : list; };
+  if (L <= 0) {
+    const [w, e] = fresh(FS_WORDS)[rand(0, fresh(FS_WORDS).length - 1)], l = w[0];
+    const others = shuffle(FS_WORDS.filter(([x]) => !fsSame(x[0], l))).slice(0, 2);
+    return { L, w, e, ans: w, letter: l, opts: shuffle([[w, e], ...others]) };
+  }
+  const list = L === 1 ? FS_WORDS.filter(([w]) => /^[a-z]/.test(w)) : FS_CVC, pk = fresh(list), [w, e] = pk[rand(0, pk.length - 1)];
+  if (L === 1) return { L, w, e, ans: w[0], opts: fsLetterOpts(w[0], 4, 'abcdefghijlmnoprstuvwyz'.split('')) };
+  if (L === 2) return { L, w, e, ans: w[2], opts: fsLetterOpts(w[2], 4, 'bdgmnpstx'.split('')) };
+  return { L, w, e, ans: w[1], opts: shuffle(['a', 'e', 'i', 'o', 'u']) };
+}
+function fsSnd(l) { return letterSound(l); }
+function nextSounds() {
+  if (state.problemIndex >= state.totalProblems) { celebrate(); return; }
+  const L = v6lvl('sounds', Math.floor(state.problemIndex / 5)), q = genSounds(L); fs.q = q; fs.wrong = 0;
+  fs.last = [...fs.last.slice(-6), q.w];
+  document.getElementById('fsQNum').textContent = state.problemIndex + 1;
+  const fb = document.getElementById('fsFeedback'); fb.textContent = ''; fb.classList.remove('wrong');
+  const title = ['Which picture starts with this sound?', 'What sound does it START with?', 'What sound does it END with?', 'What sound is in the MIDDLE?'][L];
+  document.getElementById('fsTitle').textContent = title;
+  const pr = document.getElementById('fsPrompt'), box = document.getElementById('fsOpts'); box.innerHTML = '';
+  if (L <= 0) {
+    pr.innerHTML = `<span class="fs-letter">${q.letter}</span>`;
+    box.style.gridTemplateColumns = 'repeat(3,1fr)';
+    q.opts.forEach(([w, e]) => { const b = document.createElement('button'); b.className = 'fs-opt'; b.dataset.k = w; b.innerHTML = `<span class="oe">${e}</span><span class="ow">&nbsp;</span>`; b.onclick = () => answerSounds(b, w); box.appendChild(b); });
+    setTimeout(() => speak(`Which picture starts with ${fsSnd(q.letter)}? ${q.opts.map(o => o[0]).join(', ')}.`, .8), 300);
+  } else {
+    const word = L === 1 ? `<span class="gap">${q.w[0]}</span>${q.w.slice(1)}` : L === 2 ? `${q.w.slice(0, 2)}<span class="gap">${q.w[2]}</span>` : `${q.w[0]}<span class="gap">${q.w[1]}</span>${q.w[2]}`;
+    pr.innerHTML = `<span class="pe">${q.e}</span><span class="fs-word">${word}</span>`;
+    box.style.gridTemplateColumns = `repeat(${q.opts.length === 5 ? 5 : 4},1fr)`;
+    q.opts.forEach(l => { const b = document.createElement('button'); b.className = 'fs-opt lt'; b.dataset.k = l; b.textContent = l; b.onclick = () => answerSounds(b, l); box.appendChild(b); });
+    setTimeout(() => speak(`${q.w}. ${['', 'What sound does it start with?', 'What sound does it end with?', 'What sound is in the middle?'][L]}`, .85), 300);
+  }
+}
+function fsHear() { sfxClick(); const q = fs.q; if (!q) return; speak(q.L <= 0 ? `${fsSnd(q.letter)}. ${q.opts.map(o => o[0]).join(', ')}` : q.w, .75); }
+function answerSounds(btn, k) {
+  const q = fs.q, fb = document.getElementById('fsFeedback'), all = document.querySelectorAll('#fsOpts .fs-opt');
+  const right = k === q.ans;
+  if (right) {
+    all.forEach(b => { b.disabled = true; const ow = b.querySelector('.ow'); if (ow) ow.textContent = b.dataset.k; }); btn.classList.add('correct');
+    if (!fs.wrong) { v6star('fsStars'); if (state.streak >= 2) showStreak(state.streak); }
+    sfxCorrect(); confetti(14); fb.classList.remove('wrong');
+    const g = document.querySelector('#fsPrompt .gap'); if (g) { g.style.color = 'var(--coral)'; g.style.borderColor = 'transparent'; }
+    const s = q.L <= 0 ? q.letter : q.ans;
+    fb.textContent = q.L <= 0 ? `${q.w} starts with "${s}" 🎉` : `${q.w} — ${['', 'starts', 'ends', 'has'][q.L]} ${q.L === 3 ? `"${s}" in the middle` : `with "${s}"`} 🎉`;
+    speak(q.L <= 0 ? `${q.w}. ${fsSnd(s)}, ${q.w}!` : `${fsSnd(s)}. ${q.w}!`, .8);
+    setTimeout(() => v6next('fsProgress', nextSounds), 2200);
+  } else {
+    fs.wrong++; state.streak = 0; sfxWrong(); btn.classList.add('wrong'); btn.disabled = true;
+    fb.classList.add('wrong');
+    if (fs.wrong === 1) {
+      fb.textContent = q.L <= 0 ? `That's "${k}" — it starts with "${k[0]}". Listen again: ${fsSnd(q.letter)}…` : `Listen carefully… say it slowly: ${q.w}`;
+      speak(q.L <= 0 ? `${k}. Listen. ${fsSnd(q.letter)}` : `${q.w.split('').map(fsSnd).join(', ')}. ${q.w}`, .7);
+    } else {
+      all.forEach(b => { b.disabled = true; const ow = b.querySelector('.ow'); if (ow) ow.textContent = b.dataset.k; if (b.dataset.k === q.ans) b.classList.add('correct'); });
+      fb.textContent = q.L <= 0 ? `${q.w} starts with "${q.letter}"` : `The sound is "${q.ans}" — ${q.w}`;
+      speak(`${q.w}`, .8);
+      setTimeout(() => v6next('fsProgress', nextSounds), 2800);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// FACT GARDEN — math-fact fluency with spaced repetition (Leitner boxes).
+// Each fact is a plant. Answer it quickly and correctly → it grows and
+// comes back less often. Miss it → back to a seedling, and it comes back
+// soon (and again later in the same round). Typed answers = real recall.
+// ---------------------------------------------------------------------
+const FG_SETS = {
+  add10: { nm: 'Adding to 10',  ic: '➕', sym: '+', rows: [1,2,3,4,5,6,7,8,9], cols: [1,2,3,4,5,6,7,8,9], ok: (a, b) => a + b <= 10, ans: (a, b) => a + b, fast: 4500 },
+  sub10: { nm: 'Take away to 10', ic: '➖', sym: '−', rows: [2,3,4,5,6,7,8,9,10], cols: [1,2,3,4,5,6,7,8,9], ok: (a, b) => b < a, ans: (a, b) => a - b, fast: 5000 },
+  add20: { nm: 'Adding to 20',  ic: '➕', sym: '+', rows: [2,3,4,5,6,7,8,9,10], cols: [2,3,4,5,6,7,8,9,10], ok: (a, b) => a + b > 10, ans: (a, b) => a + b, fast: 5500 },
+  sub20: { nm: 'Take away to 20', ic: '➖', sym: '−', rows: [11,12,13,14,15,16,17,18,19,20], cols: [2,3,4,5,6,7,8,9,10], ok: (a, b) => a - b <= 10 && a - b > 0, ans: (a, b) => a - b, fast: 6000 },
+  times: { nm: 'Times tables', ic: '✖️', sym: '×', rows: [2,3,4,5,6,7,8,9,10], cols: [1,2,3,4,5,6,7,8,9,10], ok: () => true, ans: (a, b) => a * b, fast: 6000 },
+};
+const FG_ORDER = ['add10', 'sub10', 'add20', 'sub20', 'times'];
+const FG_INTERVAL = [0, 1, 1, 2, 5];          // rounds until a fact in box n comes back
+const FG_PLANT = ['🌱', '🌱', '🌿', '🌷', '🌻'];
+const fg = { set: 'add10', queue: [], cur: null, typed: '', t0: 0, bloomed: 0, retried: new Set(), locked: false };
+function fgStore(id) {
+  progress.fg = progress.fg || {};
+  return progress.fg[id] = progress.fg[id] || { s: 0, f: {} };
+}
+function fgAll(id) { const S = FG_SETS[id], out = []; S.rows.forEach(a => S.cols.forEach(b => { if (S.ok(a, b)) out.push(a + ',' + b); })); return out; }
+function fgStats(id) {
+  const st = fgStore(id), all = fgAll(id); let known = 0, seen = 0;
+  all.forEach(k => { const r = st.f[k]; if (r) { seen++; if (r.b >= 4) known++; } });
+  return { total: all.length, known, seen };
+}
+function goFacts() { state.subject = 'facts'; markPlayed('facts'); renderFactSets(); showScreen('facts-pick'); }
+function renderFactSets() {
+  document.getElementById('fgSets').innerHTML = FG_ORDER.map(id => {
+    const S = FG_SETS[id], s = fgStats(id);
+    return `<div class="fg-set"><span class="ic">${S.ic}</span><b>${S.nm}</b><small>${s.known} 🌻 of ${s.total} facts</small><span class="bar"><i style="width:${Math.round(s.known / s.total * 100)}%"></i></span>
+      <div class="row"><button class="go" onclick="startFacts('${id}')">Play</button><button class="see" onclick="showGarden('${id}')">Garden</button></div></div>`;
+  }).join('');
+}
+function showGarden(id) {
+  sfxClick(); fg.set = id; const S = FG_SETS[id], st = fgStore(id), s = fgStats(id);
+  document.getElementById('fgGardenTitle').textContent = `${S.nm} garden`;
+  const g = document.getElementById('fgGrid');
+  g.style.gridTemplateColumns = `repeat(${S.cols.length + 1}, minmax(0,1fr))`;
+  let h = `<div class="c h">${S.sym}</div>` + S.cols.map(b => `<div class="c h">${b}</div>`).join('');
+  S.rows.forEach(a => {
+    h += `<div class="c h">${a}</div>`;
+    S.cols.forEach(b => { if (!S.ok(a, b)) { h += `<div class="c x"></div>`; return; } const r = st.f[a + ',' + b]; h += `<div class="c${r ? '' : ' u'}" title="${a} ${S.sym} ${b} = ${S.ans(a, b)}">${r ? FG_PLANT[r.b] : ''}</div>`; });
+  });
+  g.innerHTML = h;
+  const tricky = Object.entries(st.f).filter(([, r]) => r.w >= 2 && r.b < 3).map(([k]) => k.replace(',', ` ${S.sym} `)).slice(0, 6);
+  document.getElementById('fgGardenInfo').innerHTML = `🌻 ${s.known} known by heart · 🌱 ${s.seen - s.known} growing · ${s.total - s.seen} not tried yet` + (tricky.length ? `<br>Tricky ones to practise: <b>${tricky.join(', ')}</b>` : '');
+  showScreen('facts-garden');
+}
+function fgPickRound(id) {
+  const st = fgStore(id), S = FG_SETS[id], all = fgAll(id), now = st.s;
+  // most overdue first, so well-known facts still get their review instead of starving behind new ones
+  const due = shuffle(all.filter(k => st.f[k] && st.f[k].n <= now)).sort((x, y) => st.f[x].n - st.f[y].n || st.f[x].b - st.f[y].b);
+  // new facts are introduced a few at a time, easiest first
+  const fresh = all.filter(k => !st.f[k]).sort((x, y) => { const [a1, b1] = x.split(',').map(Number), [a2, b2] = y.split(',').map(Number); return (Math.min(a1, b1) + Math.max(a1, b1) / 10) - (Math.min(a2, b2) + Math.max(a2, b2) / 10); });
+  // only introduce new facts when the review pile is small (1–4 per round; 5 on the very first round)
+  const nNew = Math.min(fresh.length, !due.length ? 5 : due.length >= 9 ? 1 : Math.min(4, 10 - due.length));
+  const freshPick = fresh.slice(0, nNew);
+  let pick = due.slice(0, 10 - freshPick.length).concat(freshPick);
+  if (pick.length < 10) {
+    const rest = shuffle(all.filter(k => st.f[k] && !pick.includes(k))).sort((x, y) => st.f[x].b - st.f[y].b);
+    pick = pick.concat(rest.slice(0, 10 - pick.length));
+  }
+  // first ever round: show each new fact twice so it sticks
+  const extra = pick.length < 10 ? shuffle([...freshPick]).slice(0, 10 - pick.length) : [];
+  const mk = (k, again) => { const [a, b] = k.split(',').map(Number); return { k, a, b, ans: S.ans(a, b), again }; };
+  const round = shuffle(pick).slice(0, 10).map(k => mk(k, false));
+  extra.forEach((k, i) => round.splice(Math.min(round.length, round.findIndex(r => r.k === k) + 3 + i), 0, mk(k, true)));
+  return round;
+}
+function startFacts(id) {
+  fg.set = id; const st = fgStore(id); st.s++; saveProgress();
+  fg.queue = fgPickRound(id); fg.bloomed = 0; fg.retried = new Set();
+  v6start('facts', 'fgStars', 'fgQTotal', 'fgProgress', fg.queue.length, 'facts-game');
+  fgBuildPad(); nextFact();
+}
+function fgBuildPad() {
+  const pad = document.getElementById('fgPad'); pad.innerHTML = '';
+  ['1','2','3','4','5','6','7','8','9','⌫','0','✓'].forEach(k => {
+    const b = document.createElement('button'); b.className = 'answer-btn' + (k === '✓' ? ' ok' : k === '⌫' ? ' del' : '');
+    b.textContent = k; b.onclick = () => fgKey(k); pad.appendChild(b);
+  });
+}
+function nextFact() {
+  if (state.problemIndex >= state.totalProblems) { celebrate(); return; }
+  fg.cur = fg.queue[state.problemIndex]; fg.typed = ''; fg.locked = false;
+  const r = fgStore(fg.set).f[fg.cur.k];
+  document.getElementById('fgQNum').textContent = state.problemIndex + 1;
+  document.getElementById('fgPlant').textContent = r ? FG_PLANT[r.b] : '✨';
+  document.getElementById('fgHelp').innerHTML = '';
+  const fb = document.getElementById('fgFeedback'); fb.textContent = r ? '' : '✨ New fact!'; fb.classList.remove('wrong');
+  fgShow(); fg.t0 = Date.now();
+}
+function fgShow() {
+  const c = fg.cur, S = FG_SETS[fg.set];
+  document.getElementById('fgProblem').innerHTML = `${c.a} <span class="op">${S.sym}</span> ${c.b} <span class="equals">=</span> <span class="fg-typed">${fg.typed || '?'}</span>`;
+}
+function fgKey(k) {
+  if (fg.locked || state.screen !== 'facts-game') return;
+  if (k === '⌫') { fg.typed = fg.typed.slice(0, -1); sfxClick(); }
+  else if (k === '✓') { if (fg.typed) fgCheck(); return; }
+  else if (fg.typed.length < 3) { fg.typed = (fg.typed === '0' ? '' : fg.typed) + k; sfxClick(); }
+  fgShow();
+}
+document.addEventListener('keydown', e => {
+  if (state.screen !== 'facts-game') return;
+  if (/^[0-9]$/.test(e.key)) fgKey(e.key);
+  else if (e.key === 'Backspace') fgKey('⌫');
+  else if (e.key === 'Enter') fgKey('✓');
+});
+function fgVisual(c) {
+  const S = FG_SETS[fg.set];
+  if (S.sym === '×') {
+    return `<div class="fg-arr" style="grid-template-columns:repeat(${c.b},12px)">${'<i></i>'.repeat(c.a * c.b)}</div><div class="hint">${c.a} rows of ${c.b}: count by ${c.b}s → ${Array.from({ length: c.a }, (_, i) => (i + 1) * c.b).join(', ')}</div>`;
+  }
+  // ten frames: blue = first number, red = added (or crossed out when taking away)
+  const total = S.sym === '+' ? c.a + c.b : c.a, frames = Math.ceil(total / 10) || 1;
+  let dots = [];
+  for (let i = 0; i < frames * 10; i++) {
+    const big = Math.max(c.a, c.b);
+    if (S.sym === '+') dots.push(i < big ? 'a' : i < c.a + c.b ? 'b' : '');
+    else dots.push(i < c.a - c.b ? 'a' : i < c.a ? 'gone' : '');
+  }
+  let h = '<div class="tf-row">';
+  for (let f = 0; f < frames; f++) h += `<div class="tf">${dots.slice(f * 10, f * 10 + 10).map(d => `<i class="${d}"></i>`).join('')}</div>`;
+  h += '</div>';
+  let tip = '';
+  if (S.sym === '+' && c.a + c.b > 10) { const need = 10 - Math.max(c.a, c.b); tip = `Make a ten! ${Math.max(c.a, c.b)} + ${need} = 10, then ${Math.min(c.a, c.b) - need} more = ${c.a + c.b}`; }
+  else if (S.sym === '−' && c.a > 10) tip = `${c.a} − ${c.a - 10} = 10, then take ${c.b - (c.a - 10)} more → ${c.a - c.b}. Or think: ${c.b} + ? = ${c.a}`;
+  else if (S.sym === '−') tip = `Think addition: ${c.b} + ? = ${c.a}`;
+  return h + (tip ? `<div class="hint">${tip}</div>` : '');
+}
+function fgCheck() {
+  const c = fg.cur, S = FG_SETS[fg.set], st = fgStore(fg.set), ms = Date.now() - fg.t0, v = parseInt(fg.typed, 10);
+  const rec = st.f[c.k] || (st.f[c.k] = { b: 0, n: st.s, w: 0 });
+  const fb = document.getElementById('fgFeedback'); fg.locked = true;
+  if (v === c.ans) {
+    const fast = ms <= S.fast;
+    if (!c.again) {
+      const before = rec.b;
+      if (fast) rec.b = Math.min(4, rec.b + 1);
+      else rec.b = Math.max(rec.b, 1);
+      rec.n = st.s + FG_INTERVAL[rec.b];
+      if (rec.b === 4 && before < 4) fg.bloomed++;
+    }
+    v6star('fgStars'); sfxCorrect(); if (state.streak >= 3) showStreak(state.streak);
+    document.getElementById('fgPlant').textContent = FG_PLANT[rec.b];
+    fb.classList.remove('wrong');
+    fb.textContent = c.again ? `Yes! ${c.a} ${S.sym} ${c.b} = ${c.ans} — you remembered! 💪` : fast ? `${['Zoom! ⚡', 'Quick! 🌟', 'Got it! 🌼', 'Speedy! 🚀'][rand(0, 3)]}${rec.b === 4 ? ' It bloomed! 🌻' : ''}` : `Right! ✅ Next time try to remember it even faster.`;
+    setTimeout(() => v6next('fgProgress', nextFact), fast ? 900 : 1500);
+  } else {
+    state.streak = 0; sfxWrong();
+    if (!c.again) { rec.b = 0; rec.n = st.s; rec.w = (rec.w || 0) + 1; }
+    document.getElementById('fgPlant').textContent = FG_PLANT[0];
+    fg.typed = String(c.ans); fgShow(); document.querySelector('#fgProblem .fg-typed').style.color = 'var(--good)';
+    fb.classList.add('wrong'); fb.textContent = `It's ${c.ans}! It'll come back soon — you'll get it!`;
+    document.getElementById('fgHelp').innerHTML = fgVisual(c);
+    speak(`${c.a} ${S.sym === '+' ? 'plus' : S.sym === '−' ? 'take away' : 'times'} ${c.b} is ${c.ans}`, .85);
+    // see it again later in this same round
+    if (!fg.retried.has(c.k)) {
+      fg.retried.add(c.k);
+      const at = Math.min(fg.queue.length, state.problemIndex + 3);
+      fg.queue.splice(at, 0, { ...c, again: true }); state.totalProblems = fg.queue.length;
+      document.getElementById('fgQTotal').textContent = state.totalProblems;
+    }
+    // keep help on screen; wait for the child to tap on
+    document.getElementById('fgPad').insertAdjacentHTML('afterend', `<div class="center-actions" id="fgOn"><button class="btn btn-primary" onclick="fgContinue()">Got it ➜</button></div>`);
+  }
+  saveProgress();
+}
+function fgContinue() { sfxClick(); document.getElementById('fgOn')?.remove(); v6next('fgProgress', nextFact); }
+
 // =====================================================================
 // v9 HOME — Mochi the mascot, tabs, worlds, daily path, stickers, levels
 // =====================================================================
@@ -5910,8 +6556,8 @@ function explorerLevel(stars) {
 
 // ---- daily learning path ----
 const PATH_POOLS = [
-  ['wordbuild', 'rhyme', 'sightword', 'wordmatch', 'story', 'phrase'],
-  ['maketen', 'coins', 'clock', 'croc', 'order', 'fractions', 'mathstory', 'shapes', 'balance', 'multlab', 'share'],
+  ['wordbuild', 'rhyme', 'sightword', 'wordmatch', 'story', 'phrase', 'sounds'],
+  ['maketen', 'coins', 'clock', 'croc', 'order', 'fractions', 'mathstory', 'shapes', 'balance', 'multlab', 'share', 'hop', 'facts'],
   ['movable', 'bank', 'teens', 'hundred', 'sandpaper'],
   ['jigsaw', 'spot', 'maze', 'sudoku', 'pixel', 'hanoi', 'slide', 'patterns', 'odd', 'shadow', 'memory'],
   ['books', 'feelings', 'nextword', 'aifix'],
